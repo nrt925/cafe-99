@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe 99</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #FFC499;
+            --text-color: #333;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-bar a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-left: 2em;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://source.unsplash.com/1600x900/?cafe');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+        }
+        .rating {
+            color: var(--accent-color);
+        }
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 0.5em 1em;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 0.5em;
+        }
+        .section {
+            padding: 4em 2em;
+        }
+        .section h2 {
+            text-align: center;
+            margin-bottom: 1em;
+        }
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2em;
+        }
+        .menu-item {
+            background-color: var(--secondary-color);
+            padding: 1em;
+            border: 1px solid #ddd;
+            border-radius: 0.5em;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+        .booking-form {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2em;
+            background-color: var(--secondary-color);
+            border: 1px solid #ddd;
+            border-radius: 0.5em;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5em;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.5em;
+            border: 1px solid #ccc;
+        }
+        .contact-info {
+            text-align: center;
+        }
+        .google-maps {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 1em;
+            right: 1em;
+            background-color: #25D366;
+            color: var(--secondary-color);
+            padding: 0.5em;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            text-align: center;
+            padding: 1em;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <span>Cafe 99</span>
+        <div>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>Cafe 99</h1>
+            <p>Brewing Moments of Joy</p>
+            <span class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.4/5 (2421 reviews)</span>
+            <button class="cta-btn">Book a Table</button>
+            <button class="cta-btn">View Menu</button>
+        </div>
+    </section>
+    <section id="about" class="section about">
+        <h2>About Us</h2>
+        <p class="fade-in">Cafe 99 is a cozy haven in the heart of Noida, serving a range of specialty coffees and delicious eats. Our passion is to create a warm and welcoming atmosphere where friends and family can gather to share moments of joy.</p>
+    </section>
+    <section id="menu" class="section menu">
+        <h2>Our Menu</h2>
+        <div class="menu-items">
+            <div class="menu-item fade-in">
+                <h3>Cappuccino</h3>
+                <p>A rich blend of espresso, steamed milk, and foam.</p>
+                <span>₹250</span>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Chicken Sandwich</h3>
+                <p>Grilled chicken breast, served with lettuce, tomato, and mayo on whole wheat bread.</p>
+                <span>₹350</span>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Veg Wrap</h3>
+                <p>A flavorful wrap filled with sautéed vegetables, hummus, and mixed greens.</p>
+                <span>₹200</span>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Mocha</h3>
+                <p>A decadent blend of chocolate and coffee, topped with whipped cream.</p>
+                <span>₹300</span>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="section booking">
+        <h2>Book a Table</h2>
+        <form class="booking-form" action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Time:</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+            <div class="form-group">
+                <label for="guests">Guests:</label>
+                <select id="guests" name="guests" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5+</option>
+                </select>
+            </div>
+            <button type="submit" class="cta-btn">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="section contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-info">
+            <p>Phone: +91 85869 05301</p>
+            <p>Address: Shop No.1, 1st Floor, RN-12, near Fortis Hospital, Rasoolpur Nawada, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309, India</p>
+            <iframe class="google-maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.332261335495!2d77.3696488!3d28.6182421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjj°CsDM3J01.0“NIDc3°IrDMxLjQiEIg!5e0!3m2!1sen!2sin!4v1623423423423!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+    <a href="https://wa.me/918586905301" class="whatsapp-btn">&#10004;</a>
+    <footer class="footer">
+        <p>&copy; 2023 Cafe 99. All rights reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            fadeInElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
